@@ -1,0 +1,9 @@
+TCP er en protokol, som bruges til at sende data sikkert mellem to computere.
+
+TCP er pålidelig, fordi den først tjekker, om modtageren er klar til forbindelsen. Det sker med noget, som hedder “three way handshake”.
+
+Når data bliver sendt, deler TCP dem op i små pakker. Hver pakke får et nummer, så modtageren kan se, om alle pakker er kommet frem og i den rigtige rækkefølge.
+
+Modtageren sender også en bekræftelse tilbage (ACK), når en pakke er modtaget. Hvis afsenderen ikke får svar, bliver pakken sendt igen.
+
+På den måde sørger TCP for, at alle data kommer sikkert frem uden fejl.
