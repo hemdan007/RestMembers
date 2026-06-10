@@ -39,9 +39,9 @@ namespace RestMembers.Models
             return member;
         }
 
-        public Member? RemoveMember(int id)
+        public Member? DeleteMember(int id)
         {
-            var member = GetMemberById(id);
+            Member? member = GetMemberById(id);
             if (member != null)
             {
                 members.Remove(member);

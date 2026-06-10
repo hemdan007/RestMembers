@@ -8,7 +8,7 @@ namespace RestMembers.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class MembersController : ControllerBase
+    public class MembersController : ControllerBase 
     {
         // Dependency injection of the repository
 
@@ -53,15 +53,15 @@ namespace RestMembers.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Authorize(Roles = "Admin")]
-        [HttpPost]
+        [HttpPost] 
         public ActionResult<Member> Post([FromBody] Member newMember)
         {
             try
             {
                 _repo.AddMember(newMember);
-                return Created($"api/members/{newMember.Id}", newMember);
+                return Created($"api/members/{newMember.Id}", newMember); //Created(url, object)
             }
-            catch (ArgumentException ex)
+            catch (ArgumentException ex) //til at håndtere ugyldige inputdata
             {
                 return BadRequest(ex.Message);
             }
@@ -86,7 +86,7 @@ namespace RestMembers.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult Delete(int id)
         {
-            var deleted = _repo.RemoveMember(id);
+            var deleted = _repo.DeleteMember(id);
             if (deleted == null) return NotFound("No members with this ID " + id);
             return Ok("Member with ID " + id + " has been deleted by an admin!");
         }

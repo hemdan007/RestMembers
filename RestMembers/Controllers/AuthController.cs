@@ -8,9 +8,10 @@ using System.Text;
 
 namespace RestMembers.Controllers
 {
+    //da el URL
     [Route("api/[controller]")]
     [ApiController]
-    public class AuthController : ControllerBase
+    public class AuthController : ControllerBase 
     {
         private readonly IConfiguration _config;
 
@@ -20,7 +21,9 @@ namespace RestMembers.Controllers
         }
 
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequest login)
+        //IActionResult 3shan btrg3 anwa3 mo5tlfa mn HTTP requests
+        public IActionResult Login([FromBody] LoginRequest login) //FromBody ==>
+        //For at fortælle ASP.NET Core at data skal læses fra request body.
         {
             // 1. Validate the user (In a real scenario, check your database here)
             // Here we use a simple hardcoded check:
@@ -34,7 +37,6 @@ namespace RestMembers.Controllers
                 var token = GenerateJwtToken(login.Username, "User");
                 return Ok(new { token, role = "User" });
             }
-
             return Unauthorized("Invalid username or password.");
         }
 
@@ -44,7 +46,7 @@ namespace RestMembers.Controllers
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]!));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-            // Claims are the pieces of information "baked" into the token
+            // Claims are the saved information in the token
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, username),
@@ -54,13 +56,13 @@ namespace RestMembers.Controllers
             };
 
             var token = new JwtSecurityToken(
-                issuer: jwtSettings["Issuer"],
-                audience: jwtSettings["Audience"],
-                claims: claims,
+                issuer: jwtSettings["Issuer"], 
+                audience: jwtSettings["Audience"], 
+                claims: claims, 
                 expires: DateTime.Now.AddHours(2), // Token is valid for 2 hours
-                signingCredentials: creds
+                signingCredentials: creds  
             );
-
+            
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
     }
@@ -68,8 +70,8 @@ namespace RestMembers.Controllers
     // Helper class to receive JSON data
     public class LoginRequest
     {
-        public string Username { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty; // for at give property'en en startværdi og undgå null
+        public string Password { get; set; } = string.Empty; //for at give property'en en startværdi og undgå null
     }
 }
 
